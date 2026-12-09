@@ -1,7 +1,29 @@
 # HA Nearby Flights Card
 
-[![HACS validation](https://github.com/Farleykri/ha-nearby-flights/actions/workflows/validate.yaml/badge.svg)](https://github.com/Farleykri/ha-nearby-flights/actions/workflows/validate.yaml)
+> [!IMPORTANT]
+> **Retired December 9, 2026.** This project is no longer maintained. Use the map card included with the [Flightradar24 Home Assistant integration](https://github.com/AlexandrErohin/home-assistant-flightradar24#flightradar24-map-card) instead. No further updates, fixes, or support are planned. The source and existing releases are preserved for reference.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+## Migrate to the included Flightradar24 card
+
+1. Update the [Flightradar24 integration](https://github.com/AlexandrErohin/home-assistant-flightradar24) and restart Home Assistant. The integration registers its card automatically.
+2. In the dashboard editor, add **Flightradar24 Card** and select your existing **Current in area** sensor, usually `sensor.flightradar24_current_in_area`. The sensor must expose both `bounds` and `flights` attributes.
+3. Configure the replacement using its visual editor. Options from HA Nearby Flights are not a direct configuration migration.
+4. After verifying the replacement, remove the old HA Nearby Flights cards and uninstall **HA Nearby Flights Card** from HACS. Remove its `/hacsfiles/ha-nearby-flights/ha-nearby-flights.js` dashboard resource if it remains. Keep the Flightradar24 integration installed.
+
+Minimal replacement configuration:
+
+```yaml
+type: custom:flightradar24-card
+entity: sensor.flightradar24_current_in_area
+```
+
+See the [upstream card documentation](https://github.com/AlexandrErohin/home-assistant-flightradar24#flightradar24-map-card) for current options. This card is bundled with the community Flightradar24 integration.
+
+## Legacy documentation
+
+The documentation below describes the retired card and is retained for existing installations. New installations should use the replacement above.
 
 `ha-nearby-flights` is a HACS dashboard/plugin repository for a Lovelace card that works with the existing [home-assistant-flightradar24](https://github.com/AlexandrErohin/home-assistant-flightradar24) integration.
 
@@ -30,14 +52,14 @@ The card is designed around flight data like:
 - `airport_origin_name`
 - `airport_destination_name`
 
-## Installation
+## Legacy installation (unsupported)
 
 1. Open HACS in Home Assistant and select `Dashboard`.
 2. Search for `HA Nearby Flights Card` and download it.
 3. If it is not yet available in the default catalog, add `https://github.com/Farleykri/ha-nearby-flights` as a custom `Dashboard` repository first.
 4. If HACS does not register the resource automatically, add `/hacsfiles/ha-nearby-flights/ha-nearby-flights.js` as a `JavaScript Module` under dashboard resources.
 
-## Example card
+## Legacy card example
 
 ```yaml
 type: custom:ha-nearby-flights-card
